@@ -1,0 +1,389 @@
+<title>젝시믹스 채용</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, quiet premium: a fashion brand's recruiting lookbook
+   IDEA an editorial lookbook: big black type, white air, garments as the only shapes
+   PICTURE a full-bleed hero of stretch-fabric curves wrapped around a moving body silhouette
+   COLOUR pure white, ink #0a0a0a, one grey #8a8a8a, a single soft accent for "now hiring"
+   TYPE Inter Tight 800 for Latin wordmark/figures + Noto Sans KR
+   LAYOUT laptop: title top-left over a wide picture band; phone: title, picture, sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0a0a0a,#f3f3f3);--sub:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e6e6e6,#262626);--soft:light-dark(#f4f4f2,#151515);--inv:light-dark(#0a0a0a,#f3f3f3);--invInk:light-dark(#ffffff,#0a0a0a);--acc:light-dark(#c9b9a3,#c9b9a3)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+.band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.en{font-family:"Inter Tight","Noto Sans KR",sans-serif}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.02em;text-decoration:none}
+.logo small{font-family:"Noto Sans KR";font-weight:400;font-size:13px;color:var(--sub);margin-left:8px;letter-spacing:0}
+nav{display:flex;gap:clamp(12px,2.4vw,32px);font-size:14px}
+nav a{text-decoration:none;color:var(--sub)}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;background:var(--inv);color:var(--invInk);text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--inv);transition:opacity .2s}
+.btn:hover{opacity:.82}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.hero{padding-bottom:0}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+h1{font-size:clamp(36px,5.6vw,72px);line-height:1.12;letter-spacing:-.035em;font-weight:900;margin:0}
+.lead{font-size:17px;color:var(--sub);margin:0 0 24px;max-width:30em}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px}
+.fig{position:relative;height:clamp(280px,38vw,460px);margin-top:clamp(32px,4vw,56px);background:var(--soft);overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .tag{position:absolute;left:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,28px);font-size:14px;color:var(--sub)}
+.fig .tag b{display:block;font-size:clamp(28px,4vw,48px);color:var(--ink);font-weight:800;line-height:1.1}
+.stage{background:var(--inv);color:var(--invInk);height:clamp(380px,44vw,540px)}
+.stage>svg{z-index:0}
+.rib{transition:opacity 1.2s;animation:breathe 9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.stage.dim .rib{opacity:.28}
+.rib path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.6,0,.2,1) calc(var(--i)*25ms)}
+.stage.drawn .rib path{stroke-dashoffset:0}
+@keyframes breathe{to{transform:translateY(-3%) scaleY(1.1)}}
+.scene{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,5vw,64px) clamp(20px,5vw,64px) 84px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.scene.in{opacity:1;visibility:visible}
+.scene.center{align-items:center;text-align:center}
+.ln,.val{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.ln.in,.val.in{opacity:1;transform:none}
+.mark{font-family:"Inter Tight",sans-serif;font-size:clamp(52px,11vw,150px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.big{font-size:clamp(28px,5vw,64px);line-height:1.18;letter-spacing:-.035em;margin:0}
+.big span,.big strong{display:block}
+.big span{font-weight:300}
+.big strong{font-weight:900}
+.mid{font-size:clamp(22px,3vw,36px);font-weight:800;letter-spacing:-.03em;margin:0;line-height:1.25}
+.cap{font-size:clamp(14px,1.5vw,18px);opacity:.7;margin:14px 0 0}
+.vals{position:relative;height:clamp(130px,16vw,200px);margin-top:10px}
+.val{position:absolute;inset:0}
+.val b{display:block;font-weight:900}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px) 16px;margin-top:clamp(18px,3vw,36px)}
+.pi{display:flex;align-items:center;gap:12px;font-size:clamp(14px,1.5vw,17px);font-weight:500}
+.pi svg{width:30px;height:30px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5}
+.vctl{position:absolute;right:16px;bottom:18px;z-index:3;display:flex;gap:8px}
+.vctl button{min-height:44px;padding:0 16px;background:transparent;color:inherit;border:1px solid color-mix(in srgb,var(--invInk) 45%,transparent);font:500 14px "Noto Sans KR",sans-serif;cursor:pointer}
+.vctl button:hover{background:color-mix(in srgb,var(--invInk) 12%,transparent)}
+.vctl button:focus-visible{outline:2px solid var(--invInk);outline-offset:2px}
+.prog{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;background:color-mix(in srgb,var(--invInk) 15%,transparent)}
+.prog i{display:block;height:100%;width:0;background:var(--invInk)}
+@media(max-width:600px){.stage{height:480px}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.vctl{left:16px;right:16px}.vctl button{flex:1}}
+h2{font-size:clamp(28px,3.6vw,44px);line-height:1.2;letter-spacing:-.03em;font-weight:800;margin:0 0 14px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.sec-head p{margin:0;color:var(--sub);font-size:17px}
+.label{font-size:14px;color:var(--sub);margin:0 0 10px;font-weight:500}
+.vision-quote{font-size:clamp(24px,3vw,38px);line-height:1.4;letter-spacing:-.025em;font-weight:300;margin:0 0 clamp(40px,5vw,72px);max-width:22em}
+.vision-quote strong{font-weight:800}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.values div{padding:28px 28px 8px 0}
+.values div+div{padding-left:28px;border-left:1px solid var(--line)}
+.values h3{font-size:22px;margin:0 0 4px;font-weight:700;letter-spacing:-.02em}
+.values .en{font-size:14px;color:var(--sub);display:block;margin-bottom:14px}
+.values p{margin:0;color:var(--sub)}
+.dark{background:var(--inv);color:var(--invInk)}
+.dark .sec-head p,.dark .label{color:color-mix(in srgb,var(--invInk) 62%,transparent)}
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:color-mix(in srgb,var(--invInk) 18%,transparent);border:1px solid color-mix(in srgb,var(--invInk) 18%,transparent)}
+.perk{background:var(--inv);padding:28px 24px 30px;display:flex;flex-direction:column;gap:10px}
+.perk svg{width:36px;height:36px;stroke:currentColor;fill:none;stroke-width:1.4}
+.perk h3{margin:6px 0 0;font-size:18px;font-weight:700;letter-spacing:-.02em}
+.perk p{margin:0;font-size:15px;color:color-mix(in srgb,var(--invInk) 66%,transparent)}
+.pay-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(32px,4vw,64px);align-items:start}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:500;color:var(--sub);text-align:left;font-size:14px;padding:12px 10px;border-bottom:1px solid var(--ink)}
+td{padding:18px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.rank{font-weight:700;font-size:17px;white-space:nowrap}
+td.num{font-family:"Inter Tight",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+th.r{text-align:right}
+td.avg{font-weight:800;font-size:20px}
+td.bar{width:38%}
+.track{position:relative;height:10px;background:var(--soft);border-radius:5px}
+.range{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--ink) 22%,transparent);border-radius:5px}
+.dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ink);border:2px solid var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--sub);margin-top:14px}
+.legend i{display:inline-block;width:18px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 22%,transparent);margin-right:6px;vertical-align:middle}
+.legend i.d{width:10px;height:10px;background:var(--ink)}
+.stat{border-top:1px solid var(--ink);padding-top:22px}
+.stat+.stat{margin-top:28px}
+.stat b{display:block;font-family:"Inter Tight",sans-serif;font-size:clamp(40px,5vw,60px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.stat b span{font-family:"Noto Sans KR";font-size:20px;font-weight:700;margin-left:4px}
+.stat p{margin:8px 0 0;color:var(--sub);font-size:15px}
+.note{font-size:13px;color:var(--sub);margin-top:18px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));counter-reset:s}
+.steps li{position:relative;padding:44px 20px 0 0;border-top:1px solid var(--line)}
+.steps li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.steps li:last-child::before{background:var(--ink)}
+.steps .d{font-size:13px;color:var(--sub);display:block;margin-bottom:6px}
+.steps h3{margin:0 0 8px;font-size:19px;font-weight:700;letter-spacing:-.02em}
+.steps p{margin:0;font-size:15px;color:var(--sub)}
+.closing{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;border-top:1px solid var(--line)}
+.closing h2{margin:0}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--sub);padding-block:36px calc(36px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+@media(max-width:900px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}.pay-grid{grid-template-columns:minmax(0,1fr)}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.stat+.stat{margin-top:0}.steps{grid-template-columns:minmax(0,1fr);gap:0}.steps li{border-top:0;border-left:1px solid var(--line);padding:0 0 28px 28px}.steps li::before{top:4px;left:-6px}}
+@media(max-width:720px){.hero-top,.sec-head{grid-template-columns:minmax(0,1fr);gap:20px}.values{grid-template-columns:minmax(0,1fr)}.values div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.values div{padding:24px 0}.closing{grid-template-columns:minmax(0,1fr)}nav a.opt{display:none}.logo small{display:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:12px 4px}td.rank{font-size:15px}td.avg{font-size:16px}td.bar{width:30%}.perks{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.fig svg *{animation:none!important}.stage *{transition:none!important}}
+</style>
+
+<header>
+  <div class="wrap">
+    <a class="logo en" href="#top">XEXYMIX<small>Careers</small></a>
+    <nav>
+      <a href="#vision">비전</a>
+      <a href="#benefits">복지</a>
+      <a href="#salary">연봉</a>
+      <a href="#process" class="opt">채용 절차</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1>움직이는 모든 순간을<br>함께 만들 사람을 찾습니다</h1>
+      <div>
+        <p class="lead">젝시믹스는 운동복을 넘어 일상의 편안함을 디자인합니다. 더 많은 사람이 더 자유롭게 움직이도록, 그 다음을 함께 만들어 갈 동료를 기다립니다.</p>
+        <div class="cta-row">
+          <a class="btn" href="#process">지원 방법 보기</a>
+          <a class="btn ghost" href="#benefits">복지 살펴보기</a>
+        </div>
+      </div>
+    </div>
+    <div class="fig stage" id="heroFig" role="region" aria-label="젝시믹스 회사 소개 영상">
+      <svg id="heroSvg" aria-hidden="true"></svg>
+      <div class="scene center" data-at="0" data-out="4">
+        <div class="mark ln" data-at="1.2">XEXYMIX</div>
+        <p class="cap ln" data-at="2.2">Careers</p>
+      </div>
+      <div class="scene" data-at="4" data-out="12">
+        <p class="big"><span class="ln" data-at="4.3">운동하는 사람만을 위한</span><span class="ln" data-at="5.3">옷이 아니라,</span><strong class="ln" data-at="7">누구나 하루 종일</strong><strong class="ln" data-at="8">편안하게 입는 옷.</strong></p>
+        <p class="cap en ln" data-at="9.5">Athleisure for everyday life</p>
+      </div>
+      <div class="scene" data-at="12" data-out="18">
+        <p class="cap ln" data-at="12" style="margin:0">우리가 일하는 기준</p>
+        <div class="vals">
+          <div class="val" data-at="12.3" data-out="14"><b class="big">편안함이 기준</b><p class="cap en">Comfort first</p></div>
+          <div class="val" data-at="14" data-out="16"><b class="big">모두를 위한 핏</b><p class="cap en">Fit for everybody</p></div>
+          <div class="val" data-at="16"><b class="big">빠르게, 함께</b><p class="cap en">Move fast, together</p></div>
+        </div>
+      </div>
+      <div class="scene" data-at="18" data-out="26">
+        <p class="mid ln" data-at="18.2">잘 움직이는 사람이 일도 잘합니다</p>
+        <p class="cap en ln" data-at="18.6">Benefits</p>
+        <div class="pgrid" id="vPerks"></div>
+      </div>
+      <div class="scene" data-at="26">
+        <p class="big"><span class="ln" data-at="26.3">다음 움직임,</span><strong class="ln" data-at="27.2">젝시믹스에서 시작하세요</strong></p>
+        <p class="cap en ln" data-at="28.3">Join XEXYMIX</p>
+      </div>
+      <div class="vctl"><button type="button" id="vSound" aria-pressed="false">소리 켜기</button><button type="button" id="vReplay">다시 보기</button></div>
+      <div class="prog" aria-hidden="true"><i id="vBar"></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="vision">
+  <div class="wrap">
+    <p class="label">회사의 비전</p>
+    <p class="vision-quote">운동하는 사람만을 위한 옷이 아니라, <strong>누구나 하루 종일 편안하게 입는 옷.</strong> 우리는 애슬레저로 몸과 일상 사이의 경계를 지웁니다.</p>
+    <div class="values">
+      <div><h3>편안함이 기준</h3><span class="en">Comfort first</span><p>소재 하나, 봉제선 하나까지 입는 사람의 움직임에서 출발합니다. 좋은 결정은 고객의 하루를 더 편하게 만드는 결정입니다.</p></div>
+      <div><h3>모두를 위한 핏</h3><span class="en">Fit for everybody</span><p>체형, 나이, 운동 경험과 상관없이 자신 있게 입을 수 있는 옷을 만듭니다. 다양한 사람의 목소리가 제품이 됩니다.</p></div>
+      <div><h3>빠르게, 함께</h3><span class="en">Move fast, together</span><p>기획부터 생산, 판매까지 하나의 팀처럼 움직입니다. 직급보다 아이디어가, 보고보다 실행이 앞섭니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="benefits">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="label">복지</p><h2>잘 움직이는 사람이<br>일도 잘합니다</h2></div>
+      <p>몸과 마음의 컨디션을 챙기는 것부터 성장까지, 젝시믹서가 오래 즐겁게 일할 수 있도록 지원합니다.</p>
+    </div>
+    <div class="perks" id="perks"></div>
+  </div>
+</section>
+
+<section class="band" id="salary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="label">평균 연봉</p><h2>직급이 오를 때마다<br>평균 연봉은 1천만원 이상씩</h2></div>
+      <p>직급별 평균 연봉과 분포 범위를 공개합니다. 연봉은 기본급과 고정 수당 기준이며, 성과급은 별도로 지급됩니다.</p>
+    </div>
+    <div class="pay-grid">
+      <div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>직급</th><th class="r">평균 연봉</th><th>분포 범위</th><th class="r">평균 연차</th></tr></thead>
+            <tbody id="payBody"></tbody>
+          </table>
+        </div>
+        <div class="legend"><span><i class="d"></i>평균</span><span><i></i>하위 10% ~ 상위 10% 범위</span><span>단위: 만원</span></div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <p class="note">실습용 예시 데이터입니다. 실제 젝시믹스의 연봉 정보가 아닙니다.</p>
+  </div>
+</section>
+
+<section class="band" id="process" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="label">채용 절차</p><h2>지원부터 입사까지<br>보통 3~4주가 걸립니다</h2></div>
+      <p>각 단계의 결과는 일주일 이내에 지원하신 이메일로 안내드립니다. 포지션에 따라 과제 전형이 추가될 수 있습니다.</p>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap closing">
+    <h2>다음 움직임, 젝시믹스에서 시작하세요</h2>
+    <a class="btn" href="#process">채용 절차 다시 보기</a>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span class="en" style="color:var(--ink);font-weight:800">XEXYMIX Careers</span>
+    <span>채용 문의 careers@example.com</span>
+    <span>실습용으로 제작한 예시 페이지입니다.</span>
+  </div>
+</footer>
+
+<script>
+{
+const icons={
+  run:'<circle cx="22" cy="6" r="3"/><path d="M12 33l5-9 5 3v8M17 24l2-9 6 4 5-1M19 15l-6 2-3 6"/>',
+  shirt:'<path d="M12 5l-7 5 3 6 4-2v18h16V14l4 2 3-6-7-5c-1 3-4 5-8 5s-7-2-8-5z"/>',
+  sun:'<circle cx="18" cy="18" r="6"/><path d="M18 3v4M18 29v4M3 18h4M29 18h4M7 7l3 3M26 26l3 3M29 7l-3 3M10 26l-3 3"/>',
+  clock:'<circle cx="18" cy="18" r="14"/><path d="M18 9v9l6 4"/>',
+  heart:'<path d="M18 31S4 22 4 13a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 9-14 18-14 18z"/>',
+  book:'<path d="M4 7h10a4 4 0 0 1 4 4v20a3 3 0 0 0-3-3H4zM32 7H22a4 4 0 0 0-4 4v20a3 3 0 0 1 3-3h11z"/>',
+  gift:'<rect x="5" y="13" width="26" height="18"/><path d="M3 9h30v4H3zM18 9v22M18 9c-2-5-8-6-8-2s8 2 8 2zM18 9c2-5 8-6 8-2s-8 2-8 2z"/>',
+  cup:'<path d="M6 12h20v10a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8zM26 15h3a4 4 0 0 1 0 8h-3M12 4v4M18 3v5"/>'
+};
+const perks=[
+  ['run','운동 지원금','월 10만원 피트니스·필라테스·요가 등 운동 비용을 지원합니다.'],
+  ['shirt','자사 제품 지원','시즌마다 젝시믹스 제품을 지급하고, 임직원 할인 50%를 제공합니다.'],
+  ['clock','유연 근무','8시~10시 사이 자율 출근, 금요일은 1시간 일찍 퇴근합니다.'],
+  ['sun','리프레시 휴가','3년 근속마다 유급 휴가 10일과 휴가비 200만원을 드립니다.'],
+  ['heart','건강 관리','본인과 가족 1인의 종합 건강검진, 단체 상해보험을 지원합니다.'],
+  ['book','성장 지원','도서 구입비 무제한, 직무 교육·컨퍼런스 참가비를 지원합니다.'],
+  ['gift','기념일 챙기기','생일 반차와 축하금, 결혼·출산 경조사비와 휴가를 드립니다.'],
+  ['cup','사내 라운지','커피와 간식이 늘 채워진 라운지, 사내 스트레칭 클래스를 운영합니다.']
+];
+document.getElementById('perks').innerHTML=perks.map(p=>`<div class="perk"><svg viewBox="0 0 36 36">${icons[p[0]]}</svg><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join('');
+
+const pay=[
+  {r:'사원',avg:3600,lo:3200,hi:4100,y:'1~3년'},
+  {r:'대리',avg:4600,lo:4100,hi:5200,y:'4~6년'},
+  {r:'과장',avg:5700,lo:5000,hi:6500,y:'7~10년'},
+  {r:'차장',avg:6900,lo:6100,hi:7800,y:'11~14년'},
+  {r:'부장',avg:8300,lo:7300,hi:9600,y:'15년 이상'}
+];
+const MIN=3000,MAX=10000,pct=v=>((v-MIN)/(MAX-MIN)*100).toFixed(1);
+const f=n=>n.toLocaleString('ko-KR');
+document.getElementById('payBody').innerHTML=pay.map(p=>`<tr><td class="rank">${p.r}</td><td class="num avg">${f(p.avg)}</td><td class="bar"><div class="track" title="${f(p.lo)} ~ ${f(p.hi)}만원"><div class="range" style="left:${pct(p.lo)}%;width:${(pct(p.hi)-pct(p.lo)).toFixed(1)}%"></div><div class="dot" style="left:${pct(p.avg)}%"></div></div></td><td class="num" style="color:var(--sub)">${p.y}</td></tr>`).join('');
+const entry=pay[0].avg, top=pay[pay.length-1].avg;
+const steps=pay.slice(1).map((p,i)=>p.avg-pay[i].avg);
+const avgStep=Math.round(steps.reduce((a,b)=>a+b,0)/steps.length);
+document.getElementById('stats').innerHTML=`
+  <div class="stat"><b>${f(entry)}<span>만원</span></b><p>신입·사원 평균 연봉</p></div>
+  <div class="stat"><b>+${f(avgStep)}<span>만원</span></b><p>직급이 한 단계 오를 때 평균 상승폭</p></div>
+  <div class="stat"><b>${(top/entry).toFixed(1)}<span>배</span></b><p>사원 대비 부장 평균 연봉</p></div>`;
+
+const proc=[
+  ['1단계','서류 접수','이력서와 포트폴리오(디자인·마케팅 직군)를 제출합니다. 자유 양식입니다.'],
+  ['2단계','실무 면접','함께 일할 팀원들과 직무 역량, 일하는 방식을 이야기합니다. 약 60분.'],
+  ['3단계','임원 면접','회사의 방향과 지원자의 성장 목표가 잘 맞는지 확인합니다. 약 40분.'],
+  ['4단계','처우 협의','연봉과 입사일을 조율하고, 레퍼런스 체크를 진행합니다.'],
+  ['5단계','입사','온보딩 주간 동안 브랜드와 제품, 팀을 차근차근 익힙니다.']
+];
+document.getElementById('steps').innerHTML=proc.map(s=>`<li><span class="d">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p></li>`).join('');
+
+const svg=document.getElementById('heroSvg'),box=document.getElementById('heroFig');
+const draw=()=>{
+  const W=box.clientWidth,H=box.clientHeight;
+  const ink=getComputedStyle(box).color;
+  let lines='';
+  const n=W<520?36:56;
+  for(let i=0;i<n;i++){
+    const t=i/(n-1);
+    const y0=H*(0.08+t*0.3),c1=H*(0.98-t*0.75),c2=H*(0.02+t*0.78),y3=H*(0.42+t*0.42);
+    const op=(0.12+0.5*Math.sin(Math.PI*t)).toFixed(2);
+    lines+=`<path d="M-20 ${y0.toFixed(1)} C ${(W*0.32).toFixed(1)} ${c1.toFixed(1)}, ${(W*0.62).toFixed(1)} ${c2.toFixed(1)}, ${W+20} ${y3.toFixed(1)}" stroke="${ink}" stroke-opacity="${op}" stroke-width="1" fill="none" pathLength="1" style="--i:${i}"/>`;
+  }
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML='<g class="rib">'+lines+'</g>';
+};
+const ro=new ResizeObserver(draw);ro.observe(box);
+if(window.matchMedia){const mq=window.matchMedia('(prefers-color-scheme: dark)');mq.addEventListener&&mq.addEventListener('change',draw)}
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---- 30초 회사 소개 모션그래픽 (120BPM, 1마디 = 2초) ---- */
+const DUR=30;
+document.getElementById('vPerks').innerHTML=perks.map((p,i)=>`<div class="pi ln" data-at="${(19+i*0.75).toFixed(2)}"><svg viewBox="0 0 36 36" aria-hidden="true">${icons[p[0]]}</svg><span>${p[1]}</span></div>`).join('');
+const timed=[...box.querySelectorAll('[data-at]')];
+const bar=document.getElementById('vBar'),replayBtn=document.getElementById('vReplay'),sndBtn=document.getElementById('vSound');
+let t0=0,t=0,running=false,raf=0,hid=0,step=0;
+let ac=null,master=null,noise=null,soundOn=false;
+const apply=()=>{
+  timed.forEach(el=>{const a=+el.dataset.at,o=el.dataset.out;el.classList.toggle('in',t>=a&&(o===undefined||t<+o))});
+  bar.style.width=(Math.min(t,DUR)/DUR*100).toFixed(2)+'%';
+  box.classList.toggle('dim',t>=4);
+};
+const initAudio=()=>{
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;
+  ac=new C();master=ac.createGain();master.gain.value=0.45;master.connect(ac.destination);
+  const len=Math.floor(ac.sampleRate*0.3);noise=ac.createBuffer(1,len,ac.sampleRate);
+  const d=noise.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  return true;
+};
+const kick=at=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(140,at);o.frequency.exponentialRampToValueAtTime(42,at+0.14);g.gain.setValueAtTime(0.9,at);g.gain.exponentialRampToValueAtTime(0.001,at+0.32);o.connect(g);g.connect(master);o.start(at);o.stop(at+0.34)};
+const nz=(at,f,type,dur,vol)=>{const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise;fl.type=type;fl.frequency.value=f;g.gain.setValueAtTime(vol,at);g.gain.exponentialRampToValueAtTime(0.001,at+dur);s.connect(fl);fl.connect(g);g.connect(master);s.start(at);s.stop(at+Math.min(dur+0.02,0.3))};
+const bass=(at,f)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0.0001,at);g.gain.exponentialRampToValueAtTime(0.28,at+0.02);g.gain.exponentialRampToValueAtTime(0.001,at+0.22);o.connect(g);g.connect(master);o.start(at);o.stop(at+0.25)};
+const roots=[55,55,65.41,49];
+const sched=()=>{
+  if(!soundOn||!ac)return;
+  while(step<=DUR*4&&step*0.25<t+0.15){
+    const st=step*0.25;
+    if(st>=t-0.03){
+      const at=ac.currentTime+Math.max(0,st-t),beat=step%2===0,root=roots[Math.floor(step/8)%4];
+      if(st<4){if(!beat)nz(at,8000,'highpass',0.04,0.22);if(step%8===0)bass(at,root)}
+      else if(st<26){if(beat)kick(at);else{nz(at,8000,'highpass',0.05,0.3);bass(at,root*2)}if(st>=12&&step%4===2)nz(at,1600,'bandpass',0.14,0.6)}
+      else if(st<DUR){if(step%8===0)kick(at);if(!beat)nz(at,8000,'highpass',0.04,0.14)}
+      else{kick(at);bass(at,55);nz(at,5000,'highpass',0.28,0.35)}
+    }
+    step++;
+  }
+};
+const frame=now=>{
+  t=(now-t0)/1000;if(t>=DUR)t=DUR;
+  apply();sched();
+  if(t<DUR){raf=requestAnimationFrame(frame)}else{running=false}
+};
+const play=()=>{
+  cancelAnimationFrame(raf);
+  box.classList.remove('drawn');void box.offsetWidth;box.classList.add('drawn');
+  t0=performance.now();t=0;step=0;running=true;raf=requestAnimationFrame(frame);
+};
+replayBtn.addEventListener('click',play);
+sndBtn.addEventListener('click',()=>{
+  if(!ac&&!initAudio())return;
+  soundOn=!soundOn;
+  if(soundOn){try{ac.resume()}catch(e){}step=Math.ceil(t*4)}
+  sndBtn.textContent=soundOn?'소리 끄기':'소리 켜기';
+  sndBtn.setAttribute('aria-pressed',String(soundOn));
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=performance.now()}else if(hid){if(running)t0+=performance.now()-hid;hid=0}});
+const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){t=DUR;box.classList.add('drawn');apply()}else{play()}
+}
+</script>
